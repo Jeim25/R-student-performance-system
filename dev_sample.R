@@ -10,7 +10,7 @@ make_sample_df <- function(){
     stringsAsFactors = FALSE
   )
   df$FinalAverage <- compute_final_average(df$MidtermGrade, df$FinalExamGrade)
-  df$Remarks      <- compute_remarks(df$FinalAverage)
+  df$Remarks <- compute_remarks(df$FinalAverage)
   df$DateRecorded <- Sys.Date()
   df
 }

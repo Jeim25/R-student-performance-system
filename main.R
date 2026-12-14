@@ -5,7 +5,7 @@ source('search_persist.R')
 source('analytics.R')
 source('plots.R')
 
-show_menu <- function() {
+show_menu <- function(){
   writeLines(c(
     '',
     '===== Student Performance & Academic Analytics System =====',
@@ -22,12 +22,12 @@ show_menu <- function() {
   ))
 }
 
-run_system <- function() {
+run_system <- function(){
   student_records <- load_csv()
-  repeat {
+  repeat{
     show_menu()
     choice <- trimws(readline('Enter choice: '))
-    if (choice == '0') {
+    if (choice == '0'){
       save_csv(student_records)
       writeLines('Goodbye!')
       break
