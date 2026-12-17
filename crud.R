@@ -44,8 +44,37 @@ view_records <- function(df){
 }
 
 update_grades <- function(df){
-  writeLines('update_grades: not implemented yet'); 
-  df 
+  writeLines('--- Update Grades ---')
+
+  if (nrow(df) == 0) {
+    writeLines('No records yet.')
+    return(df)
+  }
+
+  student_id <- read_integer('Student ID: ', 1, 99999999)
+  row_index <- which(df$StudentId == student_id)
+
+  if (length(row_index) == 0) {
+    writeLines('Student not found.')
+    return(df)
+  }
+
+  writeLines('Current grades:')
+  print(df[row_index, c('StudentId', 'FullName', 'MidtermGrade', 'FinalExamGrade', 'FinalAverage', 'Remarks')],
+        row.names = FALSE)
+
+  new_midterm_grade <- read_number('New midterm grade (0-100): ', 0, 100)
+  new_final_exam_grade <- read_number('New final exam grade (0-100): ', 0, 100)
+
+  df$MidtermGrade[row_index] <- new_midterm_grade
+  df$FinalExamGrade[row_index] <- new_final_exam_grade
+  df$FinalAverage[row_index] <- compute_final_average(new_midterm_grade, new_final_exam_grade)
+  df$Remarks[row_index] <- compute_remarks(df$FinalAverage[row_index])
+
+  writeLines('Updated grades:')
+  print(df[row_index, c('StudentId', 'FullName', 'MidtermGrade', 'FinalExamGrade', 'FinalAverage', 'Remarks')],
+        row.names = FALSE)
+  df
 }
 
 delete_record <- function(df){
