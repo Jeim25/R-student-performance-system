@@ -78,6 +78,29 @@ update_grades <- function(df){
 }
 
 delete_record <- function(df){
-  writeLines('delete_record: not implemented yet'); 
-  df 
+  writeLines('--- Delete Record ---')
+
+  if (nrow(df) == 0) {
+    writeLines('No records yet.')
+    return(df)
+  }
+
+  student_id <- read_integer('Student ID: ', 1, 99999999)
+  row_index <- which(df$StudentId == student_id)
+
+  if (length(row_index) == 0) {
+    writeLines('Student not found.')
+    return(df)
+  }
+
+  print(df[row_index, ], row.names = FALSE)
+
+  if (read_yes_no('Delete this record?')) {
+    df <- df[df$StudentId != student_id, ]
+    writeLines(paste('Deleted student', student_id))
+  } else {
+    writeLines('Delete cancelled.')
+  }
+
+  df
 }
