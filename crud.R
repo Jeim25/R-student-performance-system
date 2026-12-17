@@ -32,8 +32,15 @@ add_record <- function(df){
 }
 
 view_records <- function(df){
-  writeLines('view_records: not implemented yet'); 
-  invisible(df) 
+  writeLines('--- Student Records ---')
+
+  if (nrow(df) == 0) {
+    writeLines('No records yet.')
+  } else {
+    print(df, row.names = FALSE)
+  }
+
+  invisible(df)
 }
 
 update_grades <- function(df){
