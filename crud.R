@@ -27,7 +27,8 @@ add_record <- function(df){
   )
 
   df <- rbind(df, new_row)
-  writeLines(paste('Record added with Student ID', new_id))
+  writeLines(paste('Record added with Student ID', new_id,
+                   '| Final average:', final_average, '| Remarks:', remarks))
   df
 }
 
@@ -51,7 +52,12 @@ update_grades <- function(df){
     return(df)
   }
 
-  student_id <- read_integer('Student ID: ', 1, 99999999)
+  student_id <- read_integer('Student ID (0 to cancel): ', 0, 99999999)
+  if (student_id == 0) {
+    writeLines('Cancelled.')
+    return(df)
+  }
+
   row_index <- which(df$StudentId == student_id)
 
   if (length(row_index) == 0) {
@@ -85,7 +91,12 @@ delete_record <- function(df){
     return(df)
   }
 
-  student_id <- read_integer('Student ID: ', 1, 99999999)
+  student_id <- read_integer('Student ID (0 to cancel): ', 0, 99999999)
+  if (student_id == 0) {
+    writeLines('Cancelled.')
+    return(df)
+  }
+
   row_index <- which(df$StudentId == student_id)
 
   if (length(row_index) == 0) {
