@@ -16,9 +16,9 @@ summary_stats <- function(df) {
   )
   
   by_program <- df |>
-    dplyr::group_by(Program) |>
-    dplyr::summarise(
-      Students = dplyr::n(),
+    group_by(Program) |>
+    summarise(
+      Students = n(),
       Mean = round(mean(FinalAverage), 2),
       Median = round(median(FinalAverage), 2),
       SD = round(sd(FinalAverage), 2),
