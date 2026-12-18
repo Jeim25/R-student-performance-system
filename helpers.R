@@ -1,5 +1,5 @@
 compute_final_average <- function(midterm, final_exam){
-  round(midterm * MIDTERM_WEIGHT + final_exam * FINAL_WEIGHT, 2)
+  midterm * MIDTERM_WEIGHT + final_exam * FINAL_WEIGHT
 }
 
 compute_remarks <- function(final_average){
