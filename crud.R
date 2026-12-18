@@ -108,6 +108,7 @@ delete_record <- function(df){
 
   if (read_yes_no('Delete this record?')) {
     df <- df[df$StudentId != student_id, ]
+    rownames(df) <- NULL
     writeLines(paste('Deleted student', student_id))
   } else {
     writeLines('Delete cancelled.')
