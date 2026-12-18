@@ -50,6 +50,7 @@ save_csv <- function(df, file = CSV_FILE, quiet = TRUE) {
 
 load_csv <- function(file = CSV_FILE, quiet = TRUE) {
   if (!file.exists(file)) {
+    if (!quiet) writeLines(paste0("No file named ", file, " found. Starting with an empty data set."))
     return(create_empty_df())
   }
   
