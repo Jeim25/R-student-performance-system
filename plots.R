@@ -12,7 +12,7 @@ plot_pass_fail <- function(df) {
     geom_bar(position = "dodge") +
     scale_y_continuous(
       breaks = seq(0, max_count, by = 1),
-      limits = c(0, max_count)
+      limits = c(0, max_count + 1)
     ) +
     labs(
       title = "Passed vs Failed by Program",
@@ -43,7 +43,7 @@ plot_attendance_vs_average <- function(df) {
   
   p <- ggplot(df, aes(x = AttendanceRate, y = FinalAverage)) +
     geom_point() +
-    geom_smooth(method = "lm") +
+    geom_smooth(method = "lm", formula = y ~ x) +
     labs(
       title = "Attendance Rate vs Final Average",
       x = "Attendance Rate",
