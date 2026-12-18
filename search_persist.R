@@ -1,6 +1,41 @@
-search_filter <- function(df){
-  writeLines('search_filter: not implemented yet'); 
-  invisible(df) 
+search_filter <- function(df) {
+  if (nrow(df) == 0) {
+    writeLines("No records yet.")
+    return(invisible(df))
+  }
+  
+  repeat {
+    writeLines("")
+    writeLines("--- Search / Filter ---")
+    writeLines("1. By Program")
+    writeLines("2. By Remarks (Passed / Failed)")
+    writeLines("0. Back")
+    choice <- read_integer("Choose an option: ", 0, 2)
+    
+    if (choice == 0) {
+      break
+    }
+    
+    if (choice == 1) {
+      chosen <- read_program()
+      matches <- dplyr::filter(df, Program == chosen)
+    } else {
+      writeLines("1. Passed")
+      writeLines("2. Failed")
+      remark_choice <- read_integer("Choose remarks: ", 1, 2)
+      chosen <- if (remark_choice == 1) "Passed" else "Failed"
+      matches <- dplyr::filter(df, Remarks == chosen)
+    }
+    
+    writeLines("")
+    if (nrow(matches) == 0) {
+      writeLines("No matching records.")
+    } else {
+      print(matches, row.names = FALSE)
+    }
+  }
+  
+  invisible(df)
 }
 
 save_csv <- function(df, file = CSV_FILE, quiet = TRUE) {
