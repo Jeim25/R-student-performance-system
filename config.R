@@ -20,7 +20,7 @@ create_empty_df <- function(){
     AttendanceRate = numeric(),
     FinalAverage = numeric(),
     Remarks = character(),
-    DataRecorded = as.Date(character()),
+    DateRecorded = as.Date(character()),
     stringsAsFactors = FALSE
   )
 }
