@@ -11,27 +11,27 @@ summary_stats <- function(df) {
     SD = round(sd(df$FinalAverage), 2),
     Highest = round(max(df$FinalAverage), 2),
     Lowest = round(min(df$FinalAverage), 2),
-    PassRate = round(mean(df$Remarks == "Passed") * 100, 2),
+    PassingRate = round(mean(df$Remarks == "Passed") * 100, 2),
     stringsAsFactors = FALSE
   )
   
-  by_program <- df |>
-    group_by(Program) |>
-    summarise(
-      Students = n(),
-      Mean = round(mean(FinalAverage), 2),
-      Median = round(median(FinalAverage), 2),
-      SD = round(sd(FinalAverage), 2),
-      Highest = round(max(FinalAverage), 2),
-      Lowest = round(min(FinalAverage), 2),
-      PassRate = round(mean(Remarks == "Passed") * 100, 2),
-      .groups = "drop"
-    )
+  grouped_df <- group_by(df, Program)
+  by_program <- summarise(
+    grouped_df,
+    Students = n(),
+    Mean = round(mean(FinalAverage), 2),
+    Median = round(median(FinalAverage), 2),
+    SD = round(sd(FinalAverage), 2),
+    Highest = round(max(FinalAverage), 2),
+    Lowest = round(min(FinalAverage), 2),
+    PassingRate = round(mean(Remarks == "Passed") * 100, 2),
+    .groups = "drop"
+  )
   
-  cat("\n--- Overall Summary ---\n")
+  cat("\n------- Overall Summary -------\n")
   print(overall, row.names = FALSE)
   
-  cat("\n--- Summary by Program ---\n")
+  cat("\n------- Summary by Program -------\n")
   print(as.data.frame(by_program), row.names = FALSE)
   
   invisible(df)
