@@ -32,15 +32,9 @@ add_record <- function(df){
   df
 }
 
-view_records <- function(df){
-  writeLines('--- Student Records ---')
-
-  if (nrow(df) == 0) {
-    writeLines('No records yet.')
-  } else {
-    print(df, row.names = FALSE)
-  }
-
+view_records <- function(df) {
+  writeLines("--- Student Records ---")
+  print(df, row.names = FALSE)
   invisible(df)
 }
 
