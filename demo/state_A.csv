@@ -1,0 +1,7 @@
+StudentId,FullName,Program,YearLevel,MidtermGrade,FinalExamGrade,AttendanceRate,FinalAverage,Remarks,DateRecorded 
+2026001,Juan Dela Cruz,BSIT,1,88,90,98,89.2,Passed,2026-12-21 
+2026002,Maria Santos,BSCS,2,70,68,75,68.8,Failed,2026-12-21 
+2026003,Ana Reyes,BSIS,3,92,85,95,87.8,Passed,2026-12-21 
+2026004,Paolo Garcia,BSIT,4,65,72,60,69.2,Failed,2026-12-21 
+2026005,Liza Mendoza,BSCS,2,78,80,88,79.2,Passed,2026-12-21 
+2026006,Test Student,BSIT,1,50,50,50,50,Failed,2026-12-21
